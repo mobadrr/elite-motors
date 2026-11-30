@@ -1,0 +1,37 @@
+
+header.site-header
+  .container.header-inner
+    a.brand(href='/' aria-label='Elite Motors home')
+      span.brand-mark E
+      span.brand-name Elite Motors
+
+    nav.main-nav(aria-label='Main navigation')
+      a.nav-link(
+        href='/'
+        class= currentPath === '/' ? 'nav-link--active' : ''
+      ) Home
+
+      a.nav-link(
+        href='/all-cars'
+        class= currentPath === '/all-cars' ? 'nav-link--active' : ''
+      ) Our Cars
+
+      a.nav-link(href='/#about') About
+
+    .header-actions#headerActions
+      //- Logged-out state
+      .header-guest(data-guest-actions)
+        a.header-login(href='/login') Login
+        a.header-signup(href='/signup') Sign Up
+
+      //- Logged-in state
+      .header-user(data-user-actions hidden)
+        a.header-profile-link(href='/profile' aria-label='My account')
+          img.header-user-photo(
+            data-user-photo
+            src='/img/users/default.jpg'
+            alt='User profile'
+          )
+          span.header-user-name(data-user-name) User
+
+        button.header-logout(type='button' data-logout) Logout

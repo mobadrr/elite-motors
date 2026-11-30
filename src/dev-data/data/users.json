@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Ahmed Mohamed",
+    "email": "ahmed@example.com",
+    "password": "Test12345!",
+    "passwordConfirm": "Test12345!",
+    "role": "user"
+  },
+  {
+    "name": "Omar Hassan",
+    "email": "omar@example.com",
+    "password": "Test12345!",
+    "passwordConfirm": "Test12345!",
+    "role": "user"
+  },
+  {
+    "name": "Youssef Ali",
+    "email": "youssef@example.com",
+    "password": "Test12345!",
+    "passwordConfirm": "Test12345!",
+    "role": "user"
+  },
+  {
+    "name": "Mahmoud Samir",
+    "email": "mahmoud@example.com",
+    "password": "Test12345!",
+    "passwordConfirm": "Test12345!",
+    "role": "user"
+  },
+  {
+    "name": "Karim Adel",
+    "email": "karim@example.com",
+    "password": "Test12345!",
+    "passwordConfirm": "Test12345!",
+    "role": "user"
+  }
+]

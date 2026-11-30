@@ -1,0 +1,44 @@
+
+extends base
+
+block content
+  main.admin-page
+    .container
+      .admin-heading
+        p.eyebrow ADMINISTRATION
+        h1 Admin Dashboard.
+        p.admin-subtitle
+          | Manage your dealership and keep everything running smoothly.
+
+      .admin-stats
+        .admin-stat-card
+          p.admin-stat-label TOTAL CARS
+          h2(data-total-cars) —
+
+        .admin-stat-card
+          p.admin-stat-label TOTAL REVIEWS
+          h2(data-total-reviews) —
+
+        .admin-stat-card
+          p.admin-stat-label TOTAL USERS
+          h2(data-total-users) —
+
+      .admin-sections
+        a.admin-section-card(href='/admin/cars')
+          .admin-section-icon
+            span(aria-hidden='true') 🚘
+          h2 Manage Cars
+          p Add, update, and remove cars from your collection.
+          span.admin-section-link
+            | Manage cars →
+
+        a.admin-section-card(href='/admin/reviews')
+          .admin-section-icon
+            span(aria-hidden='true') ★
+          h2 Manage Reviews
+          p View customer reviews and remove inappropriate content.
+          span.admin-section-link
+            | Manage reviews →
+
+block append head
+  script(src='/js/adminDashboard.js' defer)

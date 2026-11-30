@@ -1,0 +1,27 @@
+[
+  {
+    "email": "ahmed@example.com",
+    "review": "Excellent experience with Elite Motors. The team was professional, helpful, and made the entire car-buying process smooth.",
+    "active": true
+  },
+  {
+    "email": "omar@example.com",
+    "review": "Great collection of cars and very transparent service. I am really happy with my purchase.",
+    "active": true
+  },
+  {
+    "email": "youssef@example.com",
+    "review": "The staff were friendly and knowledgeable. They helped me find exactly the car I was looking for.",
+    "active": true
+  },
+  {
+    "email": "mahmoud@example.com",
+    "review": "A very professional dealership with excellent customer service. Highly recommended!",
+    "active": true
+  },
+  {
+    "email": "karim@example.com",
+    "review": "My experience was good, and I appreciate the support I received from the team.",
+    "active": false
+  }
+]

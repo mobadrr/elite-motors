@@ -1,0 +1,129 @@
+
+extends base
+
+block content
+  main.profile-page
+    .container
+      .profile-heading
+        p.eyebrow MY ACCOUNT
+        h1 Your account.
+        p.profile-subtitle
+          | Manage your personal information and account settings.
+
+      .profile-layout
+        aside.profile-sidebar
+          .profile-card
+            .profile-avatar
+              img(
+                data-profile-avatar
+                alt='Profile picture'
+                hidden
+              )
+
+            h2(data-profile-name) Loading...
+            p.profile-email(data-profile-email) Loading...
+
+            .profile-sidebar-divider
+
+            nav.profile-nav(aria-label='Account navigation')
+              a.profile-nav-link.profile-nav-link--active(href='#personal-info')
+                span Personal Information
+                span(aria-hidden='true') →
+
+              a.profile-nav-link(href='#change-password')
+                span Change Password
+                span(aria-hidden='true') →
+
+              a.profile-nav-link(data-admin-only href='/admin' hidden)
+                span Admin Dashboard
+                span(aria-hidden='true') →
+
+        .profile-content
+          section.profile-section#personal-info
+            .profile-section-heading
+              div
+                p.eyebrow ACCOUNT DETAILS
+                h2 Personal Information
+                p Update your name, email address, and profile photo.
+
+            .profile-form
+              .auth-message#profileMessage(role='alert' aria-live='polite' hidden)
+
+              .profile-photo-upload
+                img(
+                  data-profile-photo
+                  alt='Profile picture'
+                  hidden
+                )
+
+                div
+                  strong Profile photo
+                  p Upload a new photo for your account.
+                  input#profilePhotoInput(
+                    type='file'
+                    accept='image/jpeg,image/png,image/webp'
+                    hidden
+                  )
+                  button.profile-upload-button#changePhotoButton(type='button')
+                    | Change photo
+
+              .profile-form-grid
+                .form-group
+                  label.form-label(for='profileName') Full name
+                  input#profileName.form-input(
+                    type='text'
+                    name='name'
+                    required
+                  )
+
+                .form-group
+                  label.form-label(for='profileEmail') Email address
+                  input#profileEmail.form-input(
+                    type='email'
+                    name='email'
+                    required
+                  )
+
+              button.button.button--dark.profile-save-button#saveProfileButton(type='button')
+                | Save changes
+
+          section.profile-section#change-password
+            .profile-section-heading
+              div
+                p.eyebrow SECURITY
+                h2 Change Password
+                p Keep your account secure with a strong password.
+
+            .profile-form
+              .auth-message#passwordMessage(role='alert' aria-live='polite' hidden)
+
+              .form-group
+                label.form-label(for='currentPassword') Current password
+                input#currentPassword.form-input(
+                  type='password'
+                  name='currentPassword'
+                  placeholder='Enter current password'
+                  autocomplete='current-password'
+                )
+
+              .profile-form-grid
+                .form-group
+                  label.form-label(for='newPassword') New password
+                  input#newPassword.form-input(
+                    type='password'
+                    name='newPassword'
+                    placeholder='Enter new password'
+                    autocomplete='new-password'
+                  )
+
+                .form-group
+                  label.form-label(for='confirmPassword') Confirm new password
+                  input#confirmPassword.form-input(
+                    type='password'
+                    name='passwordConfirm'
+                    placeholder='Confirm new password'
+                    autocomplete='new-password'
+                  )
+
+              button.button.button--dark.profile-password-button#updatePasswordButton(type='button')
+                | Update password

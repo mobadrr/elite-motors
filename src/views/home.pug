@@ -1,0 +1,196 @@
+
+extends base
+
+block content
+  main
+    //- HERO SECTION
+    section.hero
+      .container.hero-layout
+        .hero-copy
+          p.eyebrow A BETTER WAY TO FIND YOUR NEXT CAR
+
+          h1 Find the car that feels like <span>you.</span>
+
+          p.hero-description
+            | Explore a carefully selected collection of premium cars, chosen for their design, performance, and character.
+
+          .hero-actions
+            a.button.button--dark(href='/all-cars') Explore our cars
+            a.text-link(href='#about') Discover Elite Motors <span aria-hidden='true'>↗</span>
+
+          .hero-caption
+            span.hero-caption-line
+            span Quality. Clarity. Confidence.
+
+        .hero-visual
+          img.hero-image(
+            src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1500&q=85'
+            alt='A refined sports car photographed from the front'
+            fetchpriority='high'
+          )
+
+          .image-index
+            span 01
+            span / 03
+
+    //- FEATURED CARS SECTION
+    section.featured-section
+      .container
+        .section-heading
+          div
+            p.eyebrow LATEST RELEASES
+            h2 Our latest highlights
+
+        .featured-grid(data-featured-cars)
+          p.featured-loading(data-featured-loading)
+            | Loading our latest cars...
+
+    //- CUSTOMER TESTIMONIALS SECTION
+    section.testimonials-section#testimonials
+      .container
+        .section-heading
+          div
+            p.eyebrow CLIENT EXPERIENCES
+            h2 What our clients say
+
+        .testimonials-slider(data-testimonials-slider)
+          .testimonials-track(data-testimonials-track)
+            p.testimonial-quote(data-testimonials-loading)
+              | Loading client experiences...
+
+          .testimonials-controls(
+            data-testimonials-controls
+            aria-label="Testimonials navigation"
+          )
+
+        .review-actions(data-auth-only hidden)
+          button.button.button--dark(
+            type="button"
+            data-review-open
+          ) Add Review
+
+        dialog.review-dialog(data-review-dialog)
+          form.review-form(data-review-form)
+            .review-dialog-header
+              h2 Share your experience
+              button.review-dialog-close(
+                type="button"
+                data-review-close
+                aria-label="Close"
+              ) ×
+
+            p.review-dialog-description
+              | We'd love to hear about your experience with Elite Motors.
+
+            textarea(
+              name="review"
+              placeholder="Write your review here..."
+              rows="5"
+              maxlength="1000"
+              required
+            )
+
+            p.auth-message(data-review-message hidden)
+
+            button.button.button--dark(
+              type="submit"
+              data-review-submit
+            ) Submit Review
+
+    //- ABOUT SECTION
+    section.intro-section#about
+      .container.intro-layout
+        p.eyebrow.section-label ABOUT ELITE MOTORS
+
+        .intro-content
+          h2 More than a car. A better way to find yours.
+
+          p
+            | Elite Motors is an online destination for discovering carefully selected cars. We bring together distinctive designs, performance, and quality in one place, making it easier to explore your options and find a car that matches your style.
+
+          a.text-link(href='/all-cars')
+            | Explore our collection
+            span(aria-hidden='true') ↗
+
+    //- LOCATION SECTION
+    section.location-section
+      .container
+        .section-heading
+          div
+            p.eyebrow FIND ELITE MOTORS
+            h2 Our showroom
+
+        .location-content
+          .location-info
+            h3 Explore from anywhere.
+            p
+              | Elite Motors is an online showroom. Explore our collection and discover your next car from wherever you are.
+
+            .social-icons(aria-label="Social media and contact icons")
+              span.social-icon(aria-label="Facebook")
+                svg(
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                )
+                  path(
+                    d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8h3.4Z"
+                  )
+
+              span.social-icon(aria-label="Instagram")
+                svg(
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                )
+                  rect(
+                    x="3"
+                    y="3"
+                    width="18"
+                    height="18"
+                    rx="5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  )
+                  circle(
+                    cx="12"
+                    cy="12"
+                    r="4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  )
+                  circle(cx="17.5" cy="6.5" r="1" fill="currentColor")
+
+              span.social-icon(aria-label="Phone")
+                svg(
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                )
+                  path(
+                    d="M6.6 3.5 9.4 3l2 4.5-2 1.7a15 15 0 0 0 5.4 5.4l1.7-2 4.5 2-.5 2.8a3 3 0 0 1-3.2 2.5A16.5 16.5 0 0 1 4.1 6.7a3 3 0 0 1 2.5-3.2Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  )
+
+          .location-map
+            iframe(
+              src='https://www.openstreetmap.org/export/embed.html?bbox=30.03%2C31.20%2C30.07%2C31.24&layer=mapnik'
+              title='Illustrative map location'
+              loading='lazy'
+              referrerpolicy='no-referrer'
+            )
+
+    //- CONTACT SECTION
+    section.contact-strip
+      .container.contact-layout
+        div
+          p.eyebrow A GOOD PLACE TO START
+          h2 Your next drive starts here.
+
+        a.button.button--light(href='/all-cars') Browse the collection <span aria-hidden='true'>→</span>

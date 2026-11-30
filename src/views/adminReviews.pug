@@ -1,0 +1,35 @@
+
+extends base
+
+block content
+  main.admin-page
+    .container
+      .admin-heading
+        p.eyebrow CUSTOMER EXPERIENCES
+        h1 Manage Reviews.
+        p.admin-subtitle
+          | View customer experiences and manage submitted reviews.
+
+      .admin-cars-toolbar
+        .admin-cars-info
+          h2 Customer Reviews
+          p.admin-cars-count
+            span(data-reviews-count) 0
+            |  reviews in total
+
+      .admin-reviews-table-wrapper
+        table.admin-reviews-table
+          thead
+            tr
+              th Customer
+              th Review
+              th Date
+              th Actions
+
+          tbody(data-reviews-list)
+            tr
+              td.admin-reviews-loading(colspan="4")
+                | Loading reviews...
+
+block append head
+  script(src='/js/adminReviews.js' defer)

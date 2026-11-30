@@ -1,0 +1,90 @@
+extends base
+
+block content
+  main.car-detail-page
+    .container
+      .detail-breadcrumb
+        a(href='/') Home
+        span /
+        a(href='/all-cars') Our Cars
+        span /
+        span= car.name
+
+      section.detail-heading
+        div
+          p.eyebrow ELITE MOTORS COLLECTION
+          h1= car.name
+          p.detail-subtitle= `${car.brand} ${car.model} · ${car.year}`
+
+        .detail-price
+          span PRICE
+          strong= `${car.price.toLocaleString('en-US')} EGP`
+
+      section.detail-layout
+        .detail-gallery
+          .gallery-main
+            img(
+              src=car.images[0]
+              alt=`${car.name} image 1`
+            )
+
+          if car.images.length > 1
+            .gallery-thumbnails
+              each image, index in car.images.slice(1)
+                img(
+                  src=image
+                  alt=`${car.name} image ${index + 2}`
+                  loading='lazy'
+                )
+
+        aside.detail-summary
+          p.eyebrow VEHICLE OVERVIEW
+          h2 A closer look at the details.
+          p.detail-description= car.description
+
+          .detail-highlights
+            .highlight-item
+              span.highlight-label Model year
+              strong= car.year
+
+            .highlight-item
+              span.highlight-label Mileage
+              strong= `${car.mileage.toLocaleString('en-US')} km`
+
+            .highlight-item
+              span.highlight-label Transmission
+              strong= car.transmission
+
+            .highlight-item
+              span.highlight-label Fuel type
+              strong= car.fuelType
+
+            .highlight-item
+              span.highlight-label Engine
+              strong= car.engine || 'Not specified'
+
+            .highlight-item
+              span.highlight-label Horsepower
+              strong= car.horsepower ? `${car.horsepower} HP` : 'Not specified'
+
+            .highlight-item
+              span.highlight-label Condition
+              strong= car.condition
+
+            .highlight-item
+              span.highlight-label Availability
+              strong= car.status
+
+          a.button.button--dark.detail-contact(href='/#contact')
+            | Contact us
+            span(aria-hidden='true') →
+
+      section.detail-description-section
+        p.eyebrow THE DETAILS
+        h2 Designed to make an impression.
+        p= car.description
+
+      .detail-back
+        a.text-link(href='/all-cars')
+          span(aria-hidden='true') ←
+          | Back to all cars

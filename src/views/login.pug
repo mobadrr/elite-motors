@@ -1,0 +1,58 @@
+
+extends base
+
+block content
+  main.auth-page
+    .auth-card.auth-card--wide
+      a.auth-back-link(href='/') ← Back to home
+
+      .auth-heading
+        .auth-brand
+          span.auth-brand-mark E
+          span.auth-brand-name Elite Motors
+
+        h1 Welcome back.
+        p.auth-description
+          | Enter your details to access your account.
+
+      form.auth-form#loginForm
+        .auth-message#authMessage(
+          role='alert'
+          aria-live='polite'
+          hidden
+        )
+
+        .form-grid
+          .form-group
+            label.form-label(for='email') Email address
+            input#email.form-input(
+              type='email'
+              name='email'
+              placeholder='you@example.com'
+              autocomplete='email'
+              required
+            )
+
+          .form-group
+            label.form-label(for='password') Password
+            input#password.form-input(
+              type='password'
+              name='password'
+              placeholder='Enter your password'
+              autocomplete='current-password'
+              required
+            )
+
+        .auth-form-options
+          label.checkbox-label(for='remember')
+            input#remember(type='checkbox' name='remember')
+            span Remember me
+
+          a.form-text-link(href='/forgot-password') Forgot password?
+
+        button.button.button--dark.auth-submit(type='submit') Sign in
+
+      .auth-divider
+        span New to Elite Motors?
+
+      a.auth-secondary-link(href='/signup') Create an account
