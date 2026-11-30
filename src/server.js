@@ -1,8 +1,8 @@
 const dotenv = require("dotenv");
+dotenv.config({ path: "./.env" });
+
 const mongoose = require("mongoose");
 const app = require("./app");
-
-dotenv.config({ path: "./.env" });
 
 const PORT = process.env.PORT || 3000;
 
@@ -21,6 +21,7 @@ const startServer = async () => {
     process.exit(1);
   }
 };
+
 console.log("Server NODE_ENV:", process.env.NODE_ENV);
 
 startServer();
