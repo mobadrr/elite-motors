@@ -152,4 +152,4 @@ elite-motors/
 **Mohamed Ibrahim Mohamed Badr**
 
 - GitHub: [mobadrr](https://github.com/mobadrr)
-- LinkedIn: [Mohamed Badr](https://www.linkedin.com/in/mo-badr-992018382/)
+- LinkedIn: [Mohamed Badr](www.linkedin.com/in/mobadrr)
