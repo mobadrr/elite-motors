@@ -19,16 +19,15 @@ exports.createReview = catchAsync(async (req, res, next) => {
   });
 });
 // Get all active reviews (Public)
-// Get all active reviews (Public)
 exports.getAllReviews = catchAsync(async (req, res, next) => {
   const reviews = await Review.find({ active: true })
-    .select("user review")
+    .select("user name photo review")
     .populate("user", "name photo");
 
   const formattedReviews = reviews.map((review) => ({
     _id: review._id,
-    name: review.user.name,
-    photo: review.user.photo,
+    name: review.user?.name || review.name,
+    photo: review.user?.photo || review.photo,
     review: review.review,
   }));
 
