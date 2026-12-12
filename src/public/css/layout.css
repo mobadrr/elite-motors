@@ -1,0 +1,80 @@
+/* ================= HEADER ================= */
+
+.site-header {
+  position: sticky;
+  z-index: 1000;
+  top: 0;
+  background: rgba(245, 245, 242, 0.94);
+  border-bottom: 1px solid rgba(36, 39, 41, 0.07);
+}
+
+.header-inner {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-accent);
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.08em;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.nav-link {
+  padding-block: 0.6rem;
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.nav-link:hover,
+.nav-link--active {
+  color: var(--color-ink);
+}
+
+.header-cta {
+  padding: 0.72rem 1.1rem;
+  border: 1px solid #d7d8d2;
+  color: var(--color-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition:
+    background var(--transition),
+    border-color var(--transition);
+}
+
+.header-cta:hover {
+  background: var(--color-surface);
+  border-color: var(--color-accent);
+}
+

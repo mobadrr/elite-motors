@@ -1,0 +1,156 @@
+/* ==============================
+   REVIEW BUTTON
+============================== */
+
+.review-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+}
+
+/* ==============================
+   REVIEW DIALOG
+============================== */
+
+.review-dialog {
+  width: min(90%, 520px);
+  max-width: 520px;
+  padding: 2.8rem;
+  border: 1px solid rgba(36, 39, 41, 0.1);
+  border-radius: 4px;
+  background-color: #f5f5f2;
+  color: #242729;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.review-dialog::backdrop {
+  background: rgba(20, 22, 23, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.review-dialog[open] {
+  animation: review-dialog-appear 0.25s ease-out;
+}
+
+@keyframes review-dialog-appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   REVIEW FORM HEADER
+============================== */
+
+.review-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.review-dialog-header h2 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.review-dialog-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #777d7e;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.review-dialog-close:hover {
+  background-color: rgba(36, 39, 41, 0.08);
+  color: #242729;
+}
+
+.review-dialog-description {
+  margin-bottom: 1.8rem;
+  color: #777d7e;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* ==============================
+   REVIEW TEXTAREA
+============================== */
+
+.review-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  padding: 1rem;
+  border: 1px solid #d8d8d2;
+  border-radius: 3px;
+  outline: none;
+  background-color: #fff;
+  color: #242729;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.review-form textarea::placeholder {
+  color: #999d9d;
+}
+
+.review-form textarea:focus {
+  border-color: #a99a80;
+}
+
+/* ==============================
+   REVIEW SUBMIT BUTTON
+============================== */
+
+.review-form button[type="submit"] {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.review-form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 600px) {
+  .review-dialog {
+    padding: 1.8rem;
+  }
+
+  .review-dialog-header h2 {
+    font-size: 1.25rem;
+  }
+}
+
+.review-actions[hidden] {
+  display: none !important;
+}
+

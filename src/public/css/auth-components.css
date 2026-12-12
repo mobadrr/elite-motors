@@ -1,0 +1,130 @@
+.auth-message {
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  animation: messageFadeIn 0.3s ease;
+}
+
+.auth-message[hidden] {
+  display: none;
+}
+
+.auth-message--success {
+  color: #356b4b;
+  background-color: #edf5ef;
+  border-color: #cfe2d4;
+}
+
+.auth-message--error {
+  color: #a33f3f;
+  background-color: #fbefef;
+  border-color: #efd0d0;
+}
+
+@keyframes messageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============== HEADER AUTHENTICATION ============== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.header-guest {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-login,
+.header-signup,
+.header-logout {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    border-color var(--transition);
+}
+
+.header-login {
+  color: var(--color-ink);
+}
+
+.header-login:hover {
+  color: var(--color-accent);
+}
+
+.header-signup,
+.header-logout {
+  padding: 0.72rem 1.1rem;
+  border: 1px solid #d7d8d2;
+  color: var(--color-ink);
+  background: transparent;
+}
+
+.header-signup:hover,
+.header-logout:hover {
+  background: var(--color-surface);
+  border-color: var(--color-accent);
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.header-user-photo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #d7d8d2;
+}
+
+.header-user-name {
+  color: var(--color-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.header-logout:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.header-user[hidden],
+.header-guest[hidden] {
+  display: none;
+}
+
+.header-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-profile-link:hover .header-user-name {
+  color: var(--color-accent);
+}
+

@@ -1,0 +1,49 @@
+/* لما الكارت يتضغط عليه ويتفعل */
+.card.active-car {
+  background-color: #222 !important;
+  color: #fff !important;
+}
+
+.card.active-car .card__sub-heading,
+.card.active-car .card__text,
+.card.active-car .card__footer-text {
+  color: #ccc !important;
+}
+
+.card.active-car .heading-tertirary span {
+  color: #fff !important;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header-login {
+  color: var(--color-ink);
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.header-login:hover {
+  color: var(--color-muted);
+}
+
+.header-signup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.4rem;
+  background-color: var(--color-ink);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: background-color var(--transition);
+}
+
+.header-signup:hover {
+  background-color: var(--color-muted);
+}
+
