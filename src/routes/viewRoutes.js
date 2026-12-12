@@ -131,4 +131,17 @@ router.get(
   },
 );
 
+// Admin Users Management Page
+router.get(
+  "/admin/users",
+  authMiddleware.protect,
+  authMiddleware.restrictTo("admin"),
+  (req, res) => {
+    res.status(200).render("adminUsers", {
+      title: "Manage Users",
+      currentPath: "/admin/users",
+    });
+  },
+);
+
 module.exports = router;

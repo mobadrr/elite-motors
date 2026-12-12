@@ -36,9 +36,17 @@ block content
           .admin-section-icon
             span(aria-hidden='true') ★
           h2 Manage Reviews
-          p View customer reviews and remove inappropriate content.
+          p View reviews and remove inappropriate content.
           span.admin-section-link
             | Manage reviews →
+
+        a.admin-section-card(href='/admin/users')
+          .admin-section-icon
+            span(aria-hidden='true') 👥
+          h2 Manage Users
+          p View users, manage roles, and remove accounts.
+          span.admin-section-link
+            | Manage users →
 
 block append head
   script(src='/js/adminDashboard.js' defer)

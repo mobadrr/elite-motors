@@ -2212,13 +2212,13 @@ a:focus-visible {
 }
 .admin-sections {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 .admin-section-card {
   display: block;
-  padding: 3rem;
+  padding: 2.2rem;
   background-color: #fff;
   border: 1px solid rgba(36, 39, 41, 0.08);
   border-radius: 4px;
@@ -2229,7 +2229,6 @@ a:focus-visible {
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 }
-
 .admin-section-card:hover {
   transform: translateY(-4px);
   border-color: #a99a80;
@@ -3626,6 +3625,30 @@ a:focus-visible {
   width: 10%;
   text-align: right;
 }
+/* Admin Users Table */
+.admin-users-table {
+  min-width: 850px;
+}
+
+.admin-users-table th:nth-child(1) {
+  width: 20%;
+}
+
+.admin-users-table th:nth-child(2) {
+  width: 30%;
+}
+
+.admin-users-table th:nth-child(3) {
+  width: 12%;
+}
+
+.admin-users-table th:nth-child(4) {
+  width: 18%;
+}
+
+.admin-users-table th:nth-child(5) {
+  width: 20%;
+}
 
 /* Customer */
 .admin-review-customer {
@@ -3724,4 +3747,127 @@ a:focus-visible {
 }
 [hidden] {
   display: none !important;
+}
+
+@media (max-width: 768px) {
+  .admin-sections {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==============================
+   Admin Users Table
+============================== */
+
+.admin-users-table {
+  min-width: 850px;
+}
+
+.admin-users-table th,
+.admin-users-table td {
+  padding: 2rem 1.8rem;
+}
+
+/* User name */
+.admin-users-table td:first-child {
+  font-weight: 600;
+}
+
+/* Role dropdown */
+.admin-user-role {
+  min-width: 110px;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid rgba(36, 39, 41, 0.12);
+  border-radius: 4px;
+  background-color: #fafaf8;
+  color: #242729;
+  font-family: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.admin-user-role:focus {
+  border-color: #a99a80;
+}
+
+.admin-user-role:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Actions */
+.admin-user-actions {
+  text-align: right;
+}
+
+.admin-user-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid rgba(180, 60, 60, 0.2);
+  border-radius: 4px;
+  background-color: #fff;
+  color: #a94442;
+  font-family: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-user-delete:hover {
+  background-color: #a94442;
+  border-color: #a94442;
+  color: #fff;
+}
+
+.admin-user-delete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* Admin Users Table - Column Alignment */
+
+.admin-reviews-table.admin-users-table {
+  width: 100%;
+  min-width: 1000px;
+  table-layout: fixed;
+}
+
+.admin-reviews-table.admin-users-table th:nth-child(1),
+.admin-reviews-table.admin-users-table td:nth-child(1) {
+  width: 20%;
+  text-align: left;
+}
+
+.admin-reviews-table.admin-users-table th:nth-child(2),
+.admin-reviews-table.admin-users-table td:nth-child(2) {
+  width: 30%;
+  text-align: left;
+}
+
+.admin-reviews-table.admin-users-table th:nth-child(3),
+.admin-reviews-table.admin-users-table td:nth-child(3) {
+  width: 12%;
+  text-align: left;
+}
+
+.admin-reviews-table.admin-users-table th:nth-child(4),
+.admin-reviews-table.admin-users-table td:nth-child(4) {
+  width: 18%;
+  text-align: left;
+}
+
+.admin-reviews-table.admin-users-table th:nth-child(5),
+.admin-reviews-table.admin-users-table td:nth-child(5) {
+  width: 20%;
+  text-align: right;
+}
+.admin-users-table thead th {
+  text-align: center !important;
+}
+.admin-users-table th:nth-child(4),
+.admin-users-table td:nth-child(4) {
+  text-align: center !important;
 }

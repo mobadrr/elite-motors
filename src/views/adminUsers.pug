@@ -1,0 +1,35 @@
+
+extends base
+
+block content
+  main.admin-page
+    .container
+      .admin-heading
+        p.eyebrow USER MANAGEMENT
+        h1 Manage Users.
+        p.admin-subtitle
+          | View users, manage account roles, and remove accounts.
+
+      .admin-cars-toolbar
+        .admin-cars-info
+          h2 All Users
+          p.admin-cars-count
+            span(data-users-count) 0
+            |  users in total
+
+      .admin-reviews-table-wrapper
+        table.admin-reviews-table.admin-users-table
+          thead
+            tr
+              th User
+              th Email
+              th Role
+              th Joined
+              th Actions
+
+          tbody(data-users-list)
+            tr
+              td.admin-reviews-loading(colspan="5")
+                | Loading users...
+block append head
+  script(src='/js/adminUsers.js' defer)
