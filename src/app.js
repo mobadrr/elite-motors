@@ -28,8 +28,28 @@ app.use(
   helmet({
     contentSecurityPolicy: {
       directives: {
-        imgSrc: ["'self'", "data:", "https://images.unsplash.com"],
-        frameSrc: ["'self'", "https://www.openstreetmap.org"],
+        imgSrc: [
+          "'self'",
+          "data:",
+          "blob:",
+          "https://images.unsplash.com",
+          "https://api.mapbox.com",
+          "https://*.tiles.mapbox.com",
+        ],
+        scriptSrc: ["'self'", "https://api.mapbox.com"],
+        styleSrc: [
+          "'self'",
+          "'unsafe-inline'",
+          "https://fonts.googleapis.com",
+          "https://api.mapbox.com",
+        ],
+        connectSrc: [
+          "'self'",
+          "https://api.mapbox.com",
+          "https://events.mapbox.com",
+          "https://*.tiles.mapbox.com",
+        ],
+        workerSrc: ["'self'", "blob:"],
       },
     },
   }),

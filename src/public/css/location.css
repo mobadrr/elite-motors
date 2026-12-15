@@ -38,12 +38,24 @@
   background: #eeefeb;
 }
 
-.location-map iframe {
+.location-map #showroom-map {
   display: block;
   width: 100%;
   height: 380px;
-  border: 0;
-  filter: grayscale(100%);
+  min-width: 0;
+}
+
+@media (max-width: 850px) {
+  .location-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .location-map #showroom-map {
+    height: 300px;
+  }
 }
 
 /* ================= SOCIAL ICONS ================= */

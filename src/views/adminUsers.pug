@@ -17,7 +17,11 @@ block content
             span(data-users-count) 0
             |  users in total
 
-      .admin-reviews-table-wrapper
+      .admin-reviews-table-wrapper(
+        tabindex='0'
+        role='region'
+        aria-label='Users table. Scroll horizontally to view all columns.'
+      )
         table.admin-reviews-table.admin-users-table
           thead
             tr

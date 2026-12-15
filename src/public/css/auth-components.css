@@ -128,3 +128,25 @@
   color: var(--color-accent);
 }
 
+@media (max-width: 480px) {
+  .header-inner {
+    column-gap: 0.5rem;
+  }
+
+  .header-actions,
+  .header-guest {
+    gap: 0.5rem;
+  }
+
+  .header-signup,
+  .header-logout {
+    padding: 0.58rem 0.75rem;
+  }
+
+  .header-user-name {
+    max-width: 5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+

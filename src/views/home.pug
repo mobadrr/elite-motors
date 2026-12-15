@@ -1,11 +1,22 @@
 
 extends base
 
+append head
+  link(
+    rel='stylesheet'
+    href='https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.css'
+  )
+  script(
+    src='https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.js'
+    defer
+  )
+  script(src='/js/showroomMap.js' defer)
+
 block content
   main
     //- HERO SECTION
     section.hero
-      .container.hero-layout
+      .container.hero-layout(data-scroll-reveal-stagger)
         .hero-copy
           p.eyebrow A BETTER WAY TO FIND YOUR NEXT CAR
 
@@ -36,24 +47,24 @@ block content
     //- FEATURED CARS SECTION
     section.featured-section
       .container
-        .section-heading
+        .section-heading(data-scroll-reveal)
           div
             p.eyebrow LATEST RELEASES
             h2 Our latest highlights
 
-        .featured-grid(data-featured-cars)
+        .featured-grid(data-featured-cars data-scroll-reveal-stagger)
           p.featured-loading(data-featured-loading)
             | Loading our latest cars...
 
     //- CUSTOMER TESTIMONIALS SECTION
     section.testimonials-section#testimonials
       .container
-        .section-heading
+        .section-heading(data-scroll-reveal)
           div
             p.eyebrow CLIENT EXPERIENCES
             h2 What our clients say
 
-        .testimonials-slider(data-testimonials-slider)
+        .testimonials-slider(data-testimonials-slider data-scroll-reveal)
           .testimonials-track(data-testimonials-track)
             p.testimonial-quote(data-testimonials-loading)
               | Loading client experiences...
@@ -99,7 +110,7 @@ block content
 
     //- ABOUT SECTION
     section.intro-section#about
-      .container.intro-layout
+      .container.intro-layout(data-scroll-reveal-stagger)
         p.eyebrow.section-label ABOUT ELITE MOTORS
 
         .intro-content
@@ -115,12 +126,12 @@ block content
     //- LOCATION SECTION
     section.location-section
       .container
-        .section-heading
+        .section-heading(data-scroll-reveal)
           div
             p.eyebrow FIND ELITE MOTORS
             h2 Our showroom
 
-        .location-content
+        .location-content(data-scroll-reveal-stagger)
           .location-info
             h3 Explore from anywhere.
             p
@@ -179,16 +190,15 @@ block content
                   )
 
           .location-map
-            iframe(
-              src='https://www.openstreetmap.org/export/embed.html?bbox=30.03%2C31.20%2C30.07%2C31.24&layer=mapnik'
-              title='Illustrative map location'
-              loading='lazy'
-              referrerpolicy='no-referrer'
+            #showroom-map(
+              data-mapbox-token=mapboxPublicToken
+              role='region'
+              aria-label='Interactive map showing the Elite Motors showroom'
             )
 
     //- CONTACT SECTION
     section.contact-strip
-      .container.contact-layout
+      .container.contact-layout(data-scroll-reveal-stagger)
         div
           p.eyebrow A GOOD PLACE TO START
           h2 Your next drive starts here.

@@ -12,6 +12,7 @@ router.get("/", (req, res) => {
     title: "Welcome",
     user: "Mohamed",
     currentPath: "/",
+    mapboxPublicToken: process.env.MAPBOX_PUBLIC_TOKEN || "",
   });
 });
 

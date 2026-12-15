@@ -3,11 +3,11 @@ extends base
 block content
   main.main
     .card-container
-      .card
+      .card(data-scroll-reveal)
         .card__header
           .card__picture
             .card__picture-overlay &nbsp;
-            img.card__picture-img(src='/img/car-placeholder.jpg', alt='Car Name')
+            img.card__picture-img(src='/img/cars/bmw-320i-2021-1.jpg.jpg', alt='BMW sedan')
           h3.heading-tertirary
             span BMW M4 Coupe
 
@@ -15,16 +15,46 @@ block content
           h4.card__sub-heading Sport · 2025 Model
           p.card__text High-performance luxury sports car with twin-turbo engine.
           .card__data
-            svg.card__icon
-              use(xlink:href='/img/icons.svg#icon-map-pin')
+            svg.card__icon(
+              viewBox='0 0 24 24'
+              fill='none'
+              stroke='currentColor'
+              stroke-width='1.7'
+              stroke-linecap='round'
+              stroke-linejoin='round'
+              aria-hidden='true'
+              focusable='false'
+            )
+              path(d='M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z')
+              circle(cx='12' cy='10' r='2.5')
             span Cairo, Egypt
           .card__data
-            svg.card__icon
-              use(xlink:href='/img/icons.svg#icon-calendar')
+            svg.card__icon(
+              viewBox='0 0 24 24'
+              fill='none'
+              stroke='currentColor'
+              stroke-width='1.7'
+              stroke-linecap='round'
+              stroke-linejoin='round'
+              aria-hidden='true'
+              focusable='false'
+            )
+              rect(x='3' y='5' width='18' height='16' rx='2')
+              path(d='M16 3v4M8 3v4M3 11h18')
             span 2025
           .card__data
-            svg.card__icon
-              use(xlink:href='/img/icons.svg#icon-user')
+            svg.card__icon(
+              viewBox='0 0 24 24'
+              fill='none'
+              stroke='currentColor'
+              stroke-width='1.7'
+              stroke-linecap='round'
+              stroke-linejoin='round'
+              aria-hidden='true'
+              focusable='false'
+            )
+              circle(cx='12' cy='8' r='4')
+              path(d='M5 21a7 7 0 0 1 14 0')
             span 4 Seats
 
         .card__footer
@@ -37,12 +67,5 @@ block content
             span.card__footer-text rating (24)
           a.btn.btn--green.btn--small(href='/cars/1') Details
 
-          //- زود السكربت ده في آخر ملف overview.pug
-script.
-  document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('click', function() {
-      // بنشيل اللون من الباقيين ونحطه على الكارت اللي اتضغط عليه بس
-      document.querySelectorAll('.card').forEach(c => c.classList.remove('active-car'));
-      this.classList.add('active-car');
-    });
-  });
+block append head
+  script(src='/js/overview.js' defer)

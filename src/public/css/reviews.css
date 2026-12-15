@@ -16,6 +16,10 @@
 .review-dialog {
   width: min(90%, 520px);
   max-width: 520px;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 2.8rem;
   border: 1px solid rgba(36, 39, 41, 0.1);
   border-radius: 4px;

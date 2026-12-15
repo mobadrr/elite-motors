@@ -4,7 +4,7 @@ extends base
 block content
   main.all-cars-page
     section.all-cars-hero
-      .container
+      .container(data-scroll-reveal-stagger)
         p.eyebrow THE ELITE MOTORS COLLECTION
         h1 Explore our <span>collection.</span>
         p.all-cars-intro.
@@ -13,18 +13,18 @@ block content
 
     section.all-cars-inventory
       .container
-        .all-cars-heading
+        .all-cars-heading(data-scroll-reveal)
           div
             p.eyebrow FIND YOUR NEXT CAR
             h2 All vehicles
           span.inventory-count(data-inventory-count) Loading...
 
-        .all-cars-grid(data-all-cars)
+        .all-cars-grid(data-all-cars data-scroll-reveal-stagger)
           p.featured-loading(data-cars-loading)
             | Loading our collection...
 
     section.all-cars-contact
-      .container.all-cars-contact-inner
+      .container.all-cars-contact-inner(data-scroll-reveal-stagger)
         div
           p.eyebrow LET US HELP YOU
           h2 Haven't found the right car?
