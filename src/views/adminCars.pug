@@ -20,27 +20,20 @@ block content
         button.button.button--dark(type="button" data-add-car)
           | + Add New Car
 
-      .admin-cars-table-wrapper
-        table.admin-cars-table
-          thead
-            tr
-              th Image
-              th Vehicle
-              th Year
-              th Price
-              th Mileage
-              th Availability
-              th Actions
-
-          tbody(data-cars-list)
-            tr
-              td.admin-cars-loading(colspan="7") Loading cars...
+      //- Cars Cards
+      .admin-cars-grid-wrapper
+        .admin-cars-grid(data-cars-list)
+          p.admin-cars-loading Loading cars...
 
       //- Manage Images Modal
       .admin-modal(data-images-modal hidden)
-        .admin-modal-content
+        .admin-modal-content.admin-images-modal
           .admin-modal-header
             div
+              p.eyebrow IMAGE MANAGEMENT
+              h2 Manage Images
+              p.admin-modal-description
+                | Add or remove images for this vehicle.
 
             button.admin-modal-close(
               type="button"
@@ -48,38 +41,45 @@ block content
               aria-label="Close"
             ) ×
 
-          .admin-images-current
-            h3 Current Images
-            .admin-edit-images(data-current-images)
+          .admin-modal-body
+            .admin-images-current
+              h3 Current Images
+              .admin-edit-images(data-current-images)
 
-          form#addCarImagesForm
-            .admin-images-form-header
-              label.form-label(for="newCarImages") Add New Images
+            form#addCarImagesForm.admin-images-upload-form
+              .admin-images-form-header
+                div
+                  h3 Add New Images
+                  p.admin-modal-description
+                    | Select additional vehicle photos.
 
-              button.button.button--dark(type="submit")
-                | Save Images
+                button.button.button--dark(type="submit")
+                  | Save Images
 
-            .form-group
-              input#newCarImages.form-input(
-                type="file"
-                name="images"
-                accept="image/jpeg,image/png,image/webp"
-                multiple
-              )
+              .admin-image-upload-area
+                input#newCarImages.form-input(
+                  type="file"
+                  name="images"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                )
+                p JPG, PNG or WEBP
 
-            .admin-modal-actions
-              button.button.admin-modal-cancel(
-                type="button"
-                data-close-images
-              ) Close
+          .admin-modal-actions
+            button.button.admin-modal-cancel(
+              type="button"
+              data-close-images
+            ) Close
 
       //- Add New Car Modal
       .admin-modal(data-add-car-modal hidden)
-        .admin-modal-content
+        .admin-modal-content.admin-add-car-modal
           .admin-modal-header
             div
+              p.eyebrow INVENTORY
               h2 Add New Car
-              p Enter the vehicle details below.
+              p.admin-modal-description
+                | Enter the details of the new vehicle.
 
             button.admin-modal-close(
               type="button"
@@ -87,129 +87,139 @@ block content
               aria-label="Close"
             ) ×
 
-          form#addCarForm(enctype="multipart/form-data")
-            .form-group
-              label.form-label(for="carName") Car Name
-              input#carName.form-input(
-                type="text"
-                name="name"
-                required
-              )
-
-            .form-group
-              label.form-label(for="carBrand") Brand
-              input#carBrand.form-input(
-                type="text"
-                name="brand"
-                required
-              )
-
-            .form-group
-              label.form-label(for="carModel") Model
-              input#carModel.form-input(
-                type="text"
-                name="model"
-                required
-              )
-
-            .form-group
-              label.form-label(for="carYear") Year
-              input#carYear.form-input(
-                type="number"
-                name="year"
-                required
-              )
-
-            .form-group
-              label.form-label(for="carPrice") Price
-              input#carPrice.form-input(
-                type="number"
-                name="price"
-                min="0"
-                required
-              )
-
-            .form-group
-              label.form-label(for="carMileage") Mileage
-              input#carMileage.form-input(
-                type="number"
-                name="mileage"
-                min="0"
-                required
-              )
-
-            .form-group
-              label.form-label(for="carCondition") Condition
-              select#carCondition.form-input(name="condition" required)
-                option(value="") Select condition
-                option(value="New") New
-                option(value="Used") Used
-
-            .form-group
-              label.form-label(for="carTransmission") Transmission
-              select#carTransmission.form-input(name="transmission" required)
-                option(value="") Select transmission
-                option(value="Automatic") Automatic
-                option(value="Manual") Manual
-
-            .form-group
-              label.form-label(for="carFuelType") Fuel Type
-              select#carFuelType.form-input(name="fuelType" required)
-                option(value="") Select fuel type
-                option(value="Petrol") Petrol
-                option(value="Diesel") Diesel
-                option(value="Hybrid") Hybrid
-                option(value="Electric") Electric
-
-            .form-group
-              label.form-label(for="carEngine") Engine
-              input#carEngine.form-input(
-                type="text"
-                name="engine"
-                required
-              )
-
-            .form-group
-              label.form-label(for="carHorsepower") Horsepower
-              input#carHorsepower.form-input(
-                type="number"
-                name="horsepower"
-                min="0"
-                required
-              )
-
-            .form-group
-              label.form-label(for="carStatus") Status
-              select#carStatus.form-input(name="status")
-                option(value="Available") Available
-                option(value="Sold") Sold
-
-            .form-group
-              label.form-label(for="carDescription") Description
-              textarea#carDescription.form-input(
-                name="description"
-                rows="5"
-                required
-              )
-
-            .form-group
-              label.form-label(for="carImages") Car Images
-              input#carImages.form-input(
-                type="file"
-                name="images"
-                accept="image/jpeg,image/png,image/webp"
-                multiple
-                required
-              )
-
-            .form-group
-              label
-                input(
-                  type="checkbox"
-                  name="featured"
-                  value="true"
+          form#addCarForm.admin-add-car-form(enctype="multipart/form-data")
+            .admin-car-form-grid
+              .form-group
+                label.form-label(for="carName") Car Name
+                input#carName.form-input(
+                  type="text"
+                  name="name"
+                  required
                 )
-                | Featured Car
+
+              .form-group
+                label.form-label(for="carBrand") Brand
+                input#carBrand.form-input(
+                  type="text"
+                  name="brand"
+                  required
+                )
+
+              .form-group
+                label.form-label(for="carModel") Model
+                input#carModel.form-input(
+                  type="text"
+                  name="model"
+                  required
+                )
+
+              .form-group
+                label.form-label(for="carYear") Year
+                input#carYear.form-input(
+                  type="number"
+                  name="year"
+                  required
+                )
+
+              .form-group
+                label.form-label(for="carPrice") Price
+                input#carPrice.form-input(
+                  type="number"
+                  name="price"
+                  min="0"
+                  required
+                )
+
+              .form-group
+                label.form-label(for="carMileage") Mileage
+                input#carMileage.form-input(
+                  type="number"
+                  name="mileage"
+                  min="0"
+                  required
+                )
+
+              .form-group
+                label.form-label(for="carCondition") Condition
+                select#carCondition.form-input(
+                  name="condition"
+                  required
+                )
+                  option(value="") Select condition
+                  option(value="New") New
+                  option(value="Used") Used
+
+              .form-group
+                label.form-label(for="carTransmission") Transmission
+                select#carTransmission.form-input(
+                  name="transmission"
+                  required
+                )
+                  option(value="") Select transmission
+                  option(value="Automatic") Automatic
+                  option(value="Manual") Manual
+
+              .form-group
+                label.form-label(for="carFuelType") Fuel Type
+                select#carFuelType.form-input(
+                  name="fuelType"
+                  required
+                )
+                  option(value="") Select fuel type
+                  option(value="Petrol") Petrol
+                  option(value="Diesel") Diesel
+                  option(value="Hybrid") Hybrid
+                  option(value="Electric") Electric
+
+              .form-group
+                label.form-label(for="carEngine") Engine
+                input#carEngine.form-input(
+                  type="text"
+                  name="engine"
+                  required
+                )
+
+              .form-group
+                label.form-label(for="carHorsepower") Horsepower
+                input#carHorsepower.form-input(
+                  type="number"
+                  name="horsepower"
+                  min="0"
+                  required
+                )
+
+              .form-group
+                label.form-label(for="carStatus") Status
+                select#carStatus.form-input(name="status")
+                  option(value="Available") Available
+                  option(value="Sold") Sold
+
+              .form-group.admin-car-form-full
+                label.form-label(for="carDescription") Description
+                textarea#carDescription.form-input(
+                  name="description"
+                  rows="4"
+                  required
+                )
+
+              .form-group.admin-car-form-full
+                label.form-label(for="carImages") Car Images
+                input#carImages.form-input(
+                  type="file"
+                  name="images"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  required
+                )
+
+              .admin-car-form-full.admin-featured-option
+                label
+                  input(
+                    type="checkbox"
+                    name="featured"
+                    value="true"
+                  )
+                  | Featured Car
 
             .admin-modal-actions
               button.button.admin-modal-cancel(

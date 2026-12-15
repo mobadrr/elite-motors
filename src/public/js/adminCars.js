@@ -1,9 +1,9 @@
-const adminCarsPage = document.querySelector(".admin-cars-table");
+const adminCarsPage = document.querySelector(".admin-cars-grid");
 
 if (adminCarsPage) {
   const carsList = document.querySelector("[data-cars-list]");
   const carsCount = document.querySelector("[data-cars-count]");
-  const tableWrapper = document.querySelector(".admin-cars-table-wrapper");
+  const carsWrapper = document.querySelector(".admin-cars-grid-wrapper");
 
   const imagesModal = document.querySelector("[data-images-modal]");
   const currentImagesContainer = document.querySelector(
@@ -85,7 +85,7 @@ if (adminCarsPage) {
     </div>
   `;
 
-  tableWrapper.after(pagination);
+  carsWrapper.after(pagination);
 
   const previousButton = pagination.querySelector("[data-prev-page]");
   const nextButton = pagination.querySelector("[data-next-page]");
@@ -97,11 +97,9 @@ if (adminCarsPage) {
 
     if (!allCars.length) {
       carsList.innerHTML = `
-        <tr>
-          <td colspan="7" class="admin-cars-loading">
-            No cars found.
-          </td>
-        </tr>
+        <p class="admin-cars-loading">
+          No cars found.
+        </p>
       `;
 
       pagination.hidden = true;
@@ -122,70 +120,81 @@ if (adminCarsPage) {
     carsList.innerHTML = "";
 
     currentCars.forEach((car) => {
-      const row = document.createElement("tr");
+      const card = document.createElement("article");
+      card.className = "admin-car-card";
 
       const image = car.images?.[0] || "/img/cars/default.jpg";
 
-      row.innerHTML = `
-        <td>
+      card.innerHTML = `
+        <div class="admin-car-card-image">
           <img
             class="admin-car-image"
             src="${image}"
             alt="${car.name}"
           >
-        </td>
+        </div>
 
-        <td>
-          <div class="admin-car-name">${car.name}</div>
-        </td>
+        <div class="admin-car-card-content">
+          <div class="admin-car-card-heading">
+            <div>
+              <p class="admin-car-card-brand">${car.brand || ""}</p>
+              <h3 class="admin-car-name">${car.name}</h3>
+              <p class="admin-car-year">${car.year}</p>
+            </div>
+          </div>
 
-        <td>${car.year}</td>
+          <div class="admin-car-edit-fields">
+            <div class="admin-car-field">
+              <label for="price-${car._id}">Price</label>
+              <input
+                id="price-${car._id}"
+                class="admin-car-input"
+                type="number"
+                min="1"
+                value="${car.price}"
+                data-price="${car._id}"
+                aria-label="Price"
+              >
+            </div>
 
-        <td>
-          <input
-            class="admin-car-input"
-            type="number"
-            min="1"
-            value="${car.price}"
-            data-price="${car._id}"
-            aria-label="Price"
-          >
-        </td>
+            <div class="admin-car-field">
+              <label for="mileage-${car._id}">Mileage</label>
+              <input
+                id="mileage-${car._id}"
+                class="admin-car-input"
+                type="number"
+                min="0"
+                value="${car.mileage}"
+                data-mileage="${car._id}"
+                aria-label="Mileage"
+              >
+            </div>
 
-        <td>
-          <input
-            class="admin-car-input"
-            type="number"
-            min="0"
-            value="${car.mileage}"
-            data-mileage="${car._id}"
-            aria-label="Mileage"
-          >
-        </td>
+            <div class="admin-car-field">
 
-        <td>
-          <select
-            class="admin-car-input admin-car-status-select"
-            data-status="${car._id}"
-            aria-label="Availability"
-          >
-            <option value="Available" ${car.status === "Available" ? "selected" : ""}>
-              Available
-            </option>
-            <option value="Sold" ${car.status === "Sold" ? "selected" : ""}>
-              Sold
-            </option>
-          </select>
-        </td>
+              <select
+                id="status-${car._id}"
+                class="admin-car-input admin-car-status-select"
+                data-status="${car._id}"
+                aria-label="Availability"
+              >
+                <option value="Available" ${car.status === "Available" ? "selected" : ""}>
+                  Available
+                </option>
+                <option value="Sold" ${car.status === "Sold" ? "selected" : ""}>
+                  Sold
+                </option>
+              </select>
+            </div>
+          </div>
 
-        <td>
           <div class="admin-car-actions">
             <button
               type="button"
               class="admin-car-edit"
               data-save-car="${car._id}"
             >
-              Save
+              Save Changes
             </button>
 
             <button
@@ -201,7 +210,7 @@ if (adminCarsPage) {
               class="admin-car-images"
               data-manage-images="${car._id}"
             >
-              Images
+              Manage Images
             </button>
 
             <button
@@ -212,10 +221,10 @@ if (adminCarsPage) {
               Delete
             </button>
           </div>
-        </td>
+        </div>
       `;
 
-      carsList.appendChild(row);
+      carsList.appendChild(card);
     });
 
     renderPagination();
@@ -330,7 +339,7 @@ if (adminCarsPage) {
       console.error("Error updating car:", error);
 
       saveButton.disabled = false;
-      saveButton.textContent = "Save";
+      saveButton.textContent = "Save Changes";
 
       showNotification(error.message, "error");
     }
@@ -382,7 +391,7 @@ if (adminCarsPage) {
 
     currentImagesContainer.innerHTML = "";
 
-    car.images.forEach((image, index) => {
+    (car.images || []).forEach((image, index) => {
       const imageItem = document.createElement("div");
       imageItem.className = "admin-edit-image-item";
 
@@ -589,11 +598,9 @@ if (adminCarsPage) {
       console.error("Error loading cars:", error);
 
       carsList.innerHTML = `
-        <tr>
-          <td colspan="7" class="admin-cars-loading">
-            Unable to load cars. Please try again.
-          </td>
-        </tr>
+        <p class="admin-cars-loading">
+          Unable to load cars. Please try again.
+        </p>
       `;
 
       pagination.hidden = true;

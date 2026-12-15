@@ -12,6 +12,7 @@ router.get("/", (req, res) => {
     title: "Welcome",
     user: "Mohamed",
     currentPath: "/",
+    mapboxPublicToken: process.env.MAPBOX_PUBLIC_TOKEN || "",
   });
 });
 
@@ -127,6 +128,19 @@ router.get(
     res.status(200).render("adminReviews", {
       title: "Manage Reviews",
       currentPath: "/admin/reviews",
+    });
+  },
+);
+
+// Admin Users Management Page
+router.get(
+  "/admin/users",
+  authMiddleware.protect,
+  authMiddleware.restrictTo("admin"),
+  (req, res) => {
+    res.status(200).render("adminUsers", {
+      title: "Manage Users",
+      currentPath: "/admin/users",
     });
   },
 );

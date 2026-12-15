@@ -3,14 +3,14 @@ extends base
 block content
   main.car-detail-page
     .container
-      .detail-breadcrumb
+      .detail-breadcrumb(data-scroll-reveal)
         a(href='/') Home
         span /
         a(href='/all-cars') Our Cars
         span /
         span= car.name
 
-      section.detail-heading
+      section.detail-heading(data-scroll-reveal-stagger)
         div
           p.eyebrow ELITE MOTORS COLLECTION
           h1= car.name
@@ -20,7 +20,7 @@ block content
           span PRICE
           strong= `${car.price.toLocaleString('en-US')} EGP`
 
-      section.detail-layout
+      section.detail-layout(data-scroll-reveal-stagger)
         .detail-gallery
           .gallery-main
             img(
@@ -79,12 +79,12 @@ block content
             | Contact us
             span(aria-hidden='true') →
 
-      section.detail-description-section
+      section.detail-description-section(data-scroll-reveal)
         p.eyebrow THE DETAILS
         h2 Designed to make an impression.
         p= car.description
 
-      .detail-back
+      .detail-back(data-scroll-reveal)
         a.text-link(href='/all-cars')
           span(aria-hidden='true') ←
           | Back to all cars
