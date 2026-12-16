@@ -44,6 +44,8 @@ Elite Motors provides a public-facing car showroom where visitors can explore av
 
 ![Reviews Management](screenshots/reviews-management.png)
 
+![users Management](screenshots/users-management.png)
+
 ## Features
 
 - Browse the car collection.
