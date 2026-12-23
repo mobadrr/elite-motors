@@ -11,38 +11,81 @@ append head
     defer
   )
   script(src='/js/showroomMap.js' defer)
+  script(src='/js/showcase.js' defer)
 
 block content
   main
-    //- HERO SECTION
-    section.hero
-      .container.hero-layout(data-scroll-reveal-stagger)
-        .hero-copy
-          p.eyebrow A BETTER WAY TO FIND YOUR NEXT CAR
-
-          h1 Find the car that feels like <span>you.</span>
-
-          p.hero-description
-            | Explore a carefully selected collection of premium cars, chosen for their design, performance, and character.
-
-          .hero-actions
-            a.button.button--dark(href='/all-cars') Explore our cars
-            a.text-link(href='#about') Discover Elite Motors <span aria-hidden='true'>↗</span>
-
-          .hero-caption
-            span.hero-caption-line
-            span Quality. Clarity. Confidence.
-
-        .hero-visual
-          img.hero-image(
-            src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1500&q=85'
-            alt='A refined sports car photographed from the front'
+    //- 3D SHOWCASE SECTION
+    //- Each chapter matches one camera stop in src/client/showcase.js
+    section.showcase(data-showcase)
+      .showcase-stage(data-showcase-stage)
+        picture
+          source(media='(max-width: 620px), (max-width: 850px) and (orientation: portrait)' srcset='/img/showcase/poster-mobile.webp')
+          img.showcase-poster(
+            src='/img/showcase/poster.webp'
+            alt='A dark grey 1975 Porsche 911 Turbo in a bright studio'
             fetchpriority='high'
           )
 
-          .image-index
-            span 01
-            span / 03
+      .showcase-chapter.showcase-chapter--hero
+        .container
+          .hero-copy(data-showcase-copy)
+            p.eyebrow A BETTER WAY TO FIND YOUR NEXT CAR
+
+            h1 Find the car that feels like <span>you.</span>
+
+            p.hero-description
+              | Explore a carefully selected collection of premium cars, chosen for their design, performance, and character.
+
+            .hero-actions
+              a.button.button--dark(href='/all-cars') Explore our cars
+              a.text-link(href='#about') Discover Elite Motors <span aria-hidden='true'>↗</span>
+
+      .showcase-chapter
+        .container
+          .showcase-copy(data-showcase-copy)
+            h2 The boot is up front.
+            p The engine sits behind the rear wheels, so the space under the bonnet is for luggage.
+
+      .showcase-chapter
+        .container
+          .showcase-copy.showcase-copy--end(data-showcase-copy)
+            h2 It began as a line.
+            p Follow the roof of the 1975 911 Turbo and you get one sweep from windscreen to tail. The colour came later.
+
+      .showcase-chapter
+        .container
+          .showcase-copy.showcase-copy--end(data-showcase-copy)
+            h2 Wider where it works.
+            p The rear arches flare out to cover bigger tyres, because all of the engine's power goes through them.
+
+      .showcase-chapter
+        .container
+          .showcase-copy(data-showcase-copy)
+            h2 Simple, piece by piece.
+            p Four wheels, a handful of panels and a lot of glass. That is most of a 911.
+
+      .showcase-chapter
+        .container
+          .showcase-copy(data-showcase-copy)
+            h2 The tail has a job.
+            p It steadies the back of the car at speed and lets air through to the turbocharged engine underneath.
+
+      .showcase-chapter
+        .container
+          .showcase-copy(data-showcase-copy)
+            h2 Now find yours.
+            p This one is our showpiece. The cars in our collection are ready for a new driver.
+            a.button.button--dark(href='/all-cars') Explore our cars
+            p.showcase-credit
+              | 3D model: 
+              a(href='https://sketchfab.com/3d-models/porsche-911-930-turbo-1975-de1ffd344c41481892511f7fd332c136') Porsche 911 (930) Turbo 1975
+              |  by Lexyc16, 
+              a(href='https://creativecommons.org/licenses/by/4.0/') CC BY 4.0
+              | , adapted for this page.
+
+      //- Empty room to scroll while the car drives off
+      .showcase-exit(data-showcase-copy aria-hidden='true')
 
     //- FEATURED CARS SECTION
     section.featured-section

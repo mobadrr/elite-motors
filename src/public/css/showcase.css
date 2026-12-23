@@ -1,0 +1,237 @@
+/* ================= 3D SHOWCASE =================
+   Default: a still image with the text below it. Used without JavaScript or
+   WebGL, and when the visitor prefers reduced motion.
+   .showcase--live: the stage stays on screen while the chapters scroll over it.
+   ================================================ */
+
+.showcase {
+  --header-height: 83px;
+  --stage-height: calc(100svh - var(--header-height));
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.showcase-stage {
+  position: relative;
+  grid-area: 1 / 1;
+  height: var(--stage-height);
+  min-height: 340px;
+  overflow: hidden;
+}
+
+.showcase-stage canvas,
+.showcase-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.showcase-poster {
+  object-fit: cover;
+}
+
+.showcase-stage canvas {
+  animation: showcase-appear 500ms ease both;
+}
+
+@keyframes showcase-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.showcase-chapter {
+  position: relative;
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.showcase-chapter--hero {
+  grid-row: 1;
+  min-height: max(var(--stage-height), 340px);
+}
+
+.showcase-copy {
+  max-width: min(400px, 34vw);
+}
+
+.showcase .hero-copy h1 {
+  max-width: min(560px, 38vw);
+  text-wrap: balance;
+}
+
+.showcase .hero-description {
+  max-width: min(440px, 34vw);
+}
+
+.showcase-copy h2 {
+  margin-bottom: 1.2rem;
+  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.showcase-copy p {
+  margin-bottom: 0;
+  color: #5f6566;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.showcase-copy .button {
+  margin-top: 1.8rem;
+}
+
+.showcase-copy .showcase-credit {
+  margin-top: 2.5rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.showcase-credit a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.showcase--live .showcase-stage {
+  position: sticky;
+  top: var(--header-height);
+  grid-row: 1 / span 8;
+  align-self: start;
+}
+
+.showcase--live .showcase-chapter:not(.showcase-chapter--hero) {
+  min-height: 150svh;
+}
+
+/* The drive-off ends when the middle of this block reaches the reading line in
+   showcase.js, just as the stage is about to scroll away. */
+.showcase-exit {
+  display: none;
+}
+
+.showcase--live .showcase-exit {
+  display: block;
+  height: 94svh;
+}
+
+/* The next section arrives over the stage as the car leaves it. */
+.showcase--live + .featured-section {
+  position: relative;
+  margin-top: -50svh;
+}
+
+.showcase--live .showcase-copy--end {
+  margin-left: auto;
+}
+
+.showcase--live .showcase-copy h2,
+.showcase--live .showcase-copy p {
+  transition: color 250ms ease;
+}
+
+.showcase--dark .showcase-copy h2 {
+  color: #fff;
+}
+
+.showcase--dark .showcase-copy p {
+  color: #c3c7c5;
+}
+
+.showcase--dark .showcase-copy .button {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.showcase--dark .showcase-copy .button:hover {
+  background: var(--color-accent-soft);
+}
+
+/* Phones held sideways */
+@media (max-height: 520px) {
+  .showcase .hero-copy {
+    padding-block: 0;
+  }
+
+  .showcase .hero-copy .eyebrow {
+    display: none;
+  }
+
+  .showcase .hero-copy h1,
+  .showcase-copy h2 {
+    margin-bottom: 0.7rem;
+    font-size: 1.9rem;
+  }
+
+  .showcase .hero-description,
+  .showcase-copy p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .showcase .hero-description {
+    margin-bottom: 1rem;
+  }
+
+  .showcase-copy .button {
+    margin-top: 1rem;
+  }
+
+  .showcase-copy .showcase-credit {
+    margin-top: 1rem;
+  }
+}
+
+/* Text below the car */
+@media (max-width: 620px), (max-width: 850px) and (orientation: portrait) {
+  .showcase-chapter--hero,
+  .showcase--live .showcase-chapter {
+    align-items: flex-end;
+  }
+
+  .showcase-copy,
+  .showcase .hero-copy h1,
+  .showcase .hero-description {
+    max-width: 480px;
+  }
+
+  .showcase--live .showcase-copy--end {
+    margin-left: 0;
+  }
+
+  .showcase--live .showcase-exit {
+    height: 48svh;
+    margin-top: 70svh;
+  }
+}
+
+@media (max-width: 620px) {
+  .showcase {
+    --header-height: 129px;
+  }
+
+  .showcase .hero-copy {
+    padding-block: 0;
+  }
+
+  .showcase .hero-copy h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.3rem, 10.5vw, 3.4rem);
+  }
+
+  .showcase .hero-description {
+    margin-bottom: 1.4rem;
+    line-height: 1.65;
+  }
+
+  .showcase .hero-actions {
+    align-items: center;
+    flex-direction: row;
+  }
+}
