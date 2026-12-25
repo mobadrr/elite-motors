@@ -45,6 +45,7 @@ app.use(
         ],
         connectSrc: [
           "'self'",
+          "blob:", // textures stored inside the 3D car model
           "https://api.mapbox.com",
           "https://events.mapbox.com",
           "https://*.tiles.mapbox.com",

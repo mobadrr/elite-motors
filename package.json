@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "dev": "node --watch src/server.js",
+    "build:showcase": "esbuild src/client/showcase.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outfile=src/public/js/showcase.js"
   },
   "keywords": [],
   "author": "",
@@ -28,5 +29,9 @@
     "pug": "^3.0.4",
     "sharp": "^0.35.5",
     "validator": "^13.15.35"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
   }
 }

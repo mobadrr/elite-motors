@@ -72,6 +72,7 @@ Elite Motors provides a public-facing car showroom where visitors can explore av
 - Pug
 - CSS
 - JavaScript
+- Three.js
 
 ### Security & Authentication
 
@@ -129,12 +130,21 @@ The application will start using Node.js watch mode.
 npm start
 ```
 
+### 7. Rebuild the 3D landing page (only after changing it)
+
+The 3D car on the home page is written in `src/client/showcase.js` and bundled into `src/public/js/showcase.js`. The bundle is committed, so this is only needed after editing the source:
+
+```bash
+npm run build:showcase
+```
+
 ## Project Structure
 
 ```text
 elite-motors/
 ├── screenshots/
 ├── src/
+│   ├── client/
 │   ├── controllers/
 │   ├── middlewares/
 │   ├── models/
@@ -155,3 +165,7 @@ elite-motors/
 
 - GitHub: [mobadrr](https://github.com/mobadrr)
 - LinkedIn: [Mohamed Badr](https://www.linkedin.com/in/mobadrr/)
+
+## Credits
+
+3D car: [Porsche 911 (930) Turbo 1975](https://sketchfab.com/3d-models/porsche-911-930-turbo-1975-de1ffd344c41481892511f7fd332c136) by [Lexyc16](https://sketchfab.com/Lexyc16), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Compressed, recoloured and split into movable parts for this site.
